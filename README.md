@@ -52,7 +52,7 @@ func (h HandlerFunc) HandleErr(logger *slog.Logger) http.HandlerFunc {
 }
 ```
 
-We can make a custom HandlerFunc that returns an error in order to centralize our error handling. This avoids having to handle each error inside it's handler which get's very ugly and repetitive. We give this HandlerFunc a HandleErr method that returns a regular http.HandlerFunc but it's errors have been handled and a response alerting the client has been made. We can alos make a custom ErrorHandler struct that provides that wrapper like this:
+We can make a custom HandlerFunc that returns an error in order to centralize our error handling. This avoids having to handle each error inside it's handler which get's very ugly and repetitive. We give this HandlerFunc a HandleErr method that returns a regular http.HandlerFunc but it's errors have been handled and a response alerting the client has been made. We can also make a custom ErrorHandler struct that provides that wrapper like this:
 
 ```go
 type ErrorHandler struct {
